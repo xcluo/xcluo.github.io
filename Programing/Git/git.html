@@ -25,7 +25,7 @@
         <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -33,10 +33,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
   
@@ -140,17 +140,17 @@
     
       <link rel="stylesheet" href="../../assets/document_dates/fonts/material-icons.css">
     
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
+    
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
+    
       <link rel="stylesheet" href="../../assets/document_dates/tippy/shift-away.css">
     
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/tippy.css">
+      <link rel="stylesheet" href="../../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/tippy/material.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/tippy/backdrop.css">
-    
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/scale.css">
-    
-      <link rel="stylesheet" href="../../assets/document_dates/tippy/light.css">
     
       <link rel="stylesheet" href="../../assets/document_dates/core/core.css">
     
@@ -2592,6 +2592,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#git-worktree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git worktree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#git-merge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4640,6 +4651,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#git-worktree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git worktree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#git-merge" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4748,7 +4770,7 @@
 
   <h1>Git</h1>
 
-<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-06"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-07-06T07:47:28+00:00">2026-07-06</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-09-29"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-09-29T09:46:09+00:00">2026-09-29</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-06"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-07-06T07:47:28+00:00">2026-07-06</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-01"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-01T02:39:45+00:00">2026-12-01</time></span></div></div></div>
 <h3 id="_1">基本概念<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
 <div class="one-image-container">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="image/repository_related.jpg" data-desc-position="bottom"><img src="image/repository_related.jpg" style="width: 80%;"></a>
@@ -4964,7 +4986,7 @@ git<span class="w"> </span>commit<span class="w"> </span>--no-verify<span class=
 <h3 id="_4">本地仓库 ⟷ 远程仓库<a class="headerlink" href="#_4" title="Permanent link">¶</a></h3>
 <h4 id="git-remote"><code>git remote</code><a class="headerlink" href="#git-remote" title="Permanent link">¶</a></h4>
 <p><code>git remote</code> 命令是 Git 中用于管理本地仓库与远程仓库之间连接的核心工具，主要有以下常用语法</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:4"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><input id="__tabbed_2_3" name="__tabbed_2" type="radio"><input id="__tabbed_2_4" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">-v</label><label for="__tabbed_2_2">add</label><label for="__tabbed_2_3">rename</label><label for="__tabbed_2_4">set-url</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:5"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><input id="__tabbed_2_3" name="__tabbed_2" type="radio"><input id="__tabbed_2_4" name="__tabbed_2" type="radio"><input id="__tabbed_2_5" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">-v</label><label for="__tabbed_2_2">add</label><label for="__tabbed_2_3">rename</label><label for="__tabbed_2_4">set-url</label><label for="__tabbed_2_5">update</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>详细地列出所有远程仓库的简称及其对应的fetch（拉取） 和push（推送） URL
@@ -4999,6 +5021,17 @@ git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </s
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>--push<span class="w"> </span>origin<span class="w"> </span>git@new-host:u/repo.git
 git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>--add<span class="w"> </span>--push<span class="w"> </span>origin<span class="w"> </span>https://backup-host/repo.git
 git<span class="w"> </span>remote<span class="w"> </span>set-url<span class="w"> </span>--delete<span class="w"> </span>origin<span class="w"> </span>https://old-host.com/repo.git
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>用户刷新远程仓库信息，<mark>不会</mark>修改本地分支、合并代码、改变工作区内的文件、执行<code>git merge, git rebase</code>等。基本语法为 <code>git remote update [OPTION] [&lt;远程仓库别名&gt; ...]</code></p>
+<p>Option</p>
+<ul>
+<li><code>-p</code> --prune，删除本地已不存在的远程分支引用</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>update<span class="w">                       </span><span class="c1"># 更新所有远程仓库信息</span>
+git<span class="w"> </span>remote<span class="w"> </span>update<span class="w"> </span>origin<span class="w">                </span><span class="c1"># 更新origin远程仓库信息</span>
+git<span class="w"> </span>remote<span class="w"> </span>update<span class="w"> </span>origin<span class="w"> </span>local-repo<span class="w">     </span><span class="c1"># 更新origin、local-repo远程仓库信息</span>
 </code></pre></div>
 </div>
 </div>
@@ -5085,6 +5118,83 @@ git<span class="w"> </span>checkout<span class="w"> </span>-<span class="w">    
 <blockquote>
 <p><code>parent_branch_name</code> 可为远程分支，即 <code>origin/&lt;origin_branch_name&gt;</code></p>
 </blockquote>
+<h4 id="git-worktree"><code>git worktree</code><a class="headerlink" href="#git-worktree" title="Permanent link">¶</a></h4>
+<p><code>git worktree</code> 允许从一个仓库中并行开发多个分支（Working Tree），实现同时在多个分支上工作而无需来回切换，各工作区共享同一个 <code>.git</code> 仓库，基本语法为 <code>git worktree &lt;COMMAND&gt; [OPTIONS]</code></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:6"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><input id="__tabbed_3_3" name="__tabbed_3" type="radio"><input id="__tabbed_3_4" name="__tabbed_3" type="radio"><input id="__tabbed_3_5" name="__tabbed_3" type="radio"><input id="__tabbed_3_6" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">add</label><label for="__tabbed_3_2">list</label><label for="__tabbed_3_3">remove</label><label for="__tabbed_3_4">prune</label><label for="__tabbed_3_5">lock/unlock</label><label for="__tabbed_3_6">move</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>在指定路径创建一个新的工作区，并检出对应分支。基本语法为 <code>git worktree add [OPTIONS] &lt;path&gt; [&lt;commit-ish&gt;]</code></p>
+<p>Option</p>
+<ul>
+<li><code>-b &lt;new_branch&gt;</code> 在新工作区中基于 <code>&lt;commit-ish&gt;</code> 创建并检出新分支</li>
+<li><code>-B &lt;new_branch&gt;</code> 同 <code>-b</code>，但若分支已存在则强制重置覆盖</li>
+<li><code><ins class="critic">--detach</ins></code> 以 <code>detached HEAD</code> 方式检出，不关联任何分支</li>
+<li><code>--checkout</code> 默认选项，检出工作区文件</li>
+<li><code><ins class="critic">--no-checkout</ins></code> 创建但 <mark>不</mark>检出工作区文件</li>
+<li><code>--orphan</code> 在新工作区创建无父提交的孤儿分支</li>
+<li><code>-f</code> --force，目标路径已存在时强制覆盖</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../hotfix<span class="w">                 </span><span class="c1"># 在上级目录 hotfix 文件夹检出当前分支的提交</span>
+git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../feature<span class="w"> </span>feature<span class="w">        </span><span class="c1"># 检出已存在的 feature 分支</span>
+git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>-b<span class="w"> </span>new-feature<span class="w"> </span>../tmp<span class="w">     </span><span class="c1"># 创建并检出 new-feature 分支</span>
+git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../tmp<span class="w"> </span>&lt;commit-hash&gt;<span class="w">      </span><span class="c1"># 检出指定提交</span>
+git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>--detach<span class="w"> </span>../tmp<span class="w">           </span><span class="c1"># 以 detached HEAD 检出</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>列出当前仓库所有的worktree及其所在分支/提交和路径，基本语法为 <code>git worktree list [OPTIONS]</code></p>
+<p>Option</p>
+<ul>
+<li><code>--porcelain</code> 以机器可读的固定格式输出，便于脚本解析</li>
+<li><code>-z</code> 配合 <code>--porcelain</code> 使用，条目间以 <code>\0</code> 分隔</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>list
+git<span class="w"> </span>worktree<span class="w"> </span>list<span class="w"> </span>--porcelain
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>移除指定的worktree及其目录，基本语法为 <code>git worktree remove [OPTIONS] &lt;worktree&gt;</code></p>
+<p>Option</p>
+<ul>
+<li><code>-f</code> --force，即使工作区存在未提交改动也强制移除</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>remove<span class="w"> </span>../hotfix
+git<span class="w"> </span>worktree<span class="w"> </span>remove<span class="w"> </span>-f<span class="w"> </span>../hotfix<span class="w">     </span><span class="c1"># 强制移除（丢弃未提交改动）</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>清理已经手动删除目录、但残留元数据的worktree记录，基本语法为 <code>git worktree prune [OPTIONS]</code></p>
+<p>Option</p>
+<ul>
+<li><code>-n</code> --dry-run，只显示会被清理的记录，不实际删除</li>
+<li><code>--expire &lt;time&gt;</code> 仅清理超过指定时间的失效记录（如 <code>--expire now</code>）</li>
+</ul>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>prune
+git<span class="w"> </span>worktree<span class="w"> </span>prune<span class="w"> </span>-n<span class="w"> </span>--expire<span class="w"> </span>now
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>锁定/解锁某个worktree，防止被 <code>prune</code>、<code>remove</code> 或移动，基本语法为 <code>git worktree lock [--reason &lt;string&gt;] &lt;worktree&gt;</code></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>lock<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"维护中"</span><span class="w"> </span>../hotfix
+git<span class="w"> </span>worktree<span class="w"> </span>unlock<span class="w"> </span>../hotfix
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>将指定的worktree及其目录移动到新的位置，基本语法为 <code>git worktree move &lt;worktree&gt; &lt;new-path&gt;</code></p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>move<span class="w"> </span>../hotfix<span class="w"> </span>../hotfix-2
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<ul>
+<li>同一个分支 <mark>不能</mark> 同时被多个worktree检出，否则会报错，需使用 <code>-b</code> 创建新的分支</li>
+<li><code>git worktree remove</code> 只能移除干净（无未提交改动）的worktree，否则需使用 <code>-f</code> 强制移除</li>
+<li>直接物理删除worktree目录会残留元数据，需通过 <code>git worktree prune</code> 清理</li>
+<li>所有worktree共享同一个仓库的历史、分支、标签和远程配置，但各自拥有独立的工作区、暂存区与 HEAD</li>
+</ul>
+</div>
 <h4 id="git-merge"><code>git merge</code><a class="headerlink" href="#git-merge" title="Permanent link">¶</a></h4>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>merge<span class="w"> </span>&lt;merged_branch_name&gt;<span class="w">          </span><span class="c1"># 将目标分支合并至当前分支</span>
 git<span class="w"> </span>merge<span class="w"> </span>--no-ff<span class="w"> </span>&lt;merged_branch_name&gt;<span class="w">  </span><span class="c1"># ff: fast-forward，默认参数值</span>
@@ -5258,10 +5368,10 @@ git<span class="w"> </span>archive<span class="w"> </span>--format<span class="o
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.tooltips", "content.code.annotate", "content.code.copy", {"icons": "font"}], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "content.tooltips", "content.code.annotate", "content.code.copy", {"icons": "font"}], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="/packages/mkdocs/javascripts/mathjax.js"></script>
       
@@ -5282,6 +5392,8 @@ git<span class="w"> </span>archive<span class="w"> </span>--format<span class="o
         <script src="../../assets/document_dates/tippy/popper.min.js"></script>
       
         <script src="../../assets/document_dates/tippy/tippy.umd.min.js"></script>
+      
+        <script src="../../assets/document_dates/core/avatar.js"></script>
       
         <script src="../../assets/document_dates/core/md5.min.js"></script>
       
