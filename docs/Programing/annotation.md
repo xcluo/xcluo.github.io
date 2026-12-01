@@ -73,3 +73,7 @@ title: "annotation"
 #### U
 
 - **UDP**：**U**ser **D**atagram **P**rotocol，用户数据报协议
+
+#### W
+
+- **WAF**：**W**eb **A**pplication **F**irewall，Web应用防火墙

@@ -256,6 +256,19 @@ git commit --no-verify -m "commit message"
     git remote set-url --delete origin https://old-host.com/repo.git
     ```
 
+=== "update"
+    用户刷新远程仓库信息，==不会==修改本地分支、合并代码、改变工作区内的文件、执行`git merge, git rebase`等。基本语法为 `git remote update [OPTION] [<远程仓库别名> ...]`
+
+    Option
+
+    - `-p` --prune，删除本地已不存在的远程分支引用
+
+    ```bash
+    git remote update                       # 更新所有远程仓库信息
+    git remote update origin                # 更新origin远程仓库信息
+    git remote update origin local-repo     # 更新origin、local-repo远程仓库信息
+    ```
+
 #### `git push`
 
 - `git push -u origin branch_name` 等价于 `git branch -u + git push`，若未映射绑定upstream，则必须指定branch_name
@@ -348,6 +361,90 @@ git checkout -                          # 切换至上一分支
 ```
 
 > `parent_branch_name` 可为远程分支，即 `origin/<origin_branch_name>`
+
+#### `git worktree`
+
+`git worktree` 允许从一个仓库中并行开发多个分支（Working Tree），实现同时在多个分支上工作而无需来回切换，各工作区共享同一个 `.git` 仓库，基本语法为 `git worktree <COMMAND> [OPTIONS]`
+
+=== "add"
+    在指定路径创建一个新的工作区，并检出对应分支。基本语法为 `git worktree add [OPTIONS] <path> [<commit-ish>]`
+
+    Option
+
+    - `-b <new_branch>` 在新工作区中基于 `<commit-ish>` 创建并检出新分支
+    - `-B <new_branch>` 同 `-b`，但若分支已存在则强制重置覆盖
+    - `{++--detach++}` 以 `detached HEAD` 方式检出，不关联任何分支
+    - `--checkout` 默认选项，检出工作区文件
+    - `{++--no-checkout++}` 创建但 ==不==检出工作区文件
+    - `--orphan` 在新工作区创建无父提交的孤儿分支
+    - `-f` --force，目标路径已存在时强制覆盖
+
+    ```bash
+    git worktree add ../hotfix                 # 在上级目录 hotfix 文件夹检出当前分支的提交
+    git worktree add ../feature feature        # 检出已存在的 feature 分支
+    git worktree add -b new-feature ../tmp     # 创建并检出 new-feature 分支
+    git worktree add ../tmp <commit-hash>      # 检出指定提交
+    git worktree add --detach ../tmp           # 以 detached HEAD 检出
+    ```
+
+=== "list"
+    列出当前仓库所有的worktree及其所在分支/提交和路径，基本语法为 `git worktree list [OPTIONS]`
+
+    Option
+
+    - `--porcelain` 以机器可读的固定格式输出，便于脚本解析
+    - `-z` 配合 `--porcelain` 使用，条目间以 `\0` 分隔
+
+    ```bash
+    git worktree list
+    git worktree list --porcelain
+    ```
+
+=== "remove"
+    移除指定的worktree及其目录，基本语法为 `git worktree remove [OPTIONS] <worktree>`
+
+    Option
+
+    - `-f` --force，即使工作区存在未提交改动也强制移除
+
+    ```bash
+    git worktree remove ../hotfix
+    git worktree remove -f ../hotfix     # 强制移除（丢弃未提交改动）
+    ```
+
+=== "prune"
+    清理已经手动删除目录、但残留元数据的worktree记录，基本语法为 `git worktree prune [OPTIONS]`
+
+    Option
+
+    - `-n` --dry-run，只显示会被清理的记录，不实际删除
+    - `--expire <time>` 仅清理超过指定时间的失效记录（如 `--expire now`）
+
+    ```bash
+    git worktree prune
+    git worktree prune -n --expire now
+    ```
+
+=== "lock/unlock"
+    锁定/解锁某个worktree，防止被 `prune`、`remove` 或移动，基本语法为 `git worktree lock [--reason <string>] <worktree>`
+
+    ```bash
+    git worktree lock --reason "维护中" ../hotfix
+    git worktree unlock ../hotfix
+    ```
+
+=== "move"
+    将指定的worktree及其目录移动到新的位置，基本语法为 `git worktree move <worktree> <new-path>`
+
+    ```bash
+    git worktree move ../hotfix ../hotfix-2
+    ```
+
+!!! info
+    - 同一个分支 ==不能== 同时被多个worktree检出，否则会报错，需使用 `-b` 创建新的分支
+    - `git worktree remove` 只能移除干净（无未提交改动）的worktree，否则需使用 `-f` 强制移除
+    - 直接物理删除worktree目录会残留元数据，需通过 `git worktree prune` 清理
+    - 所有worktree共享同一个仓库的历史、分支、标签和远程配置，但各自拥有独立的工作区、暂存区与 HEAD
 
 #### `git merge`
 
