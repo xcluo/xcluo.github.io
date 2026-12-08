@@ -56,11 +56,11 @@ title: Docker
 - 版本信息
 - 镜像引擎加速器配置信息
 
-### Dockerfile
+### 主要文件
+
+#### Dockerfile
 
 用于定义镜像构建流程的文本配置文件，通过 `docker build` 命令指定 Dockerfile 文件内容构建镜像
-
-#### 常用关键字
 
 每个执行一次条`RUN`、`COPY`或`ADD`就会加一层（Layer），建议尽量压缩`RUN`命令，以减少元数据开销。>出于规范和可读性考虑关键字全大写
 
@@ -171,7 +171,7 @@ audio_records/*
 !audio_records/question_stem_audio/
 ```
 
-### docker-compose.y(a)ml
+#### docker-compose.y(a)ml
 
 YAML格式，依赖缩进（2个空格而不是TAB），大小写敏感，#为注释
 
@@ -215,7 +215,7 @@ YAML格式，依赖缩进（2个空格而不是TAB），大小写敏感，#为�
             environment:
                 - <ENV_NAME>: <ENV_VALUE>   # 设置容器启动时环境参数
             env_file:
-                - <ENV_FILE_NAME>           # 指定环境变量文件路径，如 ./.env
+                - <ENV_FILE_NAME>           # 设置文件路径内部值作为环境变量，如 .env
             #--> 启动与生命周期控制 <--#
             restart: <restart_stratety>     # {{++no++}, always, on-failure, unless-stopped}
             healthcheck:                    # 自定义容器健康检查的命令和间隔
@@ -256,8 +256,6 @@ Options
 
     > 等价于 `docker save IMAGE > file.tar`
 
-Image：可为 `image_name:tag`（推荐）、`image_id`
-
 #### `docker load`
 
 加载导入镜像  `docker load [OPTIONS]`
@@ -280,11 +278,12 @@ Options
 
 #### `docker tag`
 
-为镜像添加/修改名字，基本语法 `docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]`
+为镜像添加名字，基本语法 `docker tag SOURCE_IMAGE TARGET_IMAGE`
+> 原先名字依然会存在，若需删除还得使用 `docker rmi SOURCE_IMAGE` 完成重命名操作
 
 ```bash
 # 复制并重命名docker镜像，常搭配`pull + tag + rmi` 实现从代理hub中下载镜像并删除临时镜像
-docker tag A:v1 B:v2
+docker tag image_1:v1.0.0 image_2:v1.0.0
 ```
 
 #### `docker rmi`
@@ -376,19 +375,26 @@ Options
 
     > 挂载权限 `{ro: 只读, ++rw++: 读写}`
 
-#### `volume`
+#### `docker volume`
 
 管理数据卷（匿名卷 / 命名卷），基本语法 `docker volume COMMAND`  
 > 命名卷：指定了volume_name的卷；匿名卷：未指定volume_name直接挂载的卷
 
-Command
+=== "create"
+    创建命名卷
 
-- `create volume_name` 创建命名卷
-- `inspect volume_name|sha_id [volume_name|sha_id]` 查看数据卷详情
+=== "ls"
+    列出所有数据卷
+
+=== "inspect"
+    查看数据卷详情
     - `docker inspect container_id | jq -c .[0] | jq -c .Mounts` 获取容器挂载卷信息
-- `ls` 列出所有数据卷
-- `prune` 批量清理所有未被容器关联的数据卷
-- `rm volume_name|sha_id [volume_name|sha_id]` 删除数据卷
+
+=== "rm"
+    删除数据卷
+
+=== "prune"
+    批量清理所有未被容器关联的数据卷
 
 #### `docker start`
 
@@ -496,29 +502,36 @@ docker commit -m "安装了自定义配置文件" -a "张三" my_web_app my-ngin
 docker commit -c 'CMD ["nginx", "-g", "daemon off;"]' -c 'EXPOSE 8080' my_web_app my-nginx:custom
 ```
 
-### 多容器相关命令
+### 服务相关命令
 
-项目多容器批量管理工具，实现一键「启动 / 停止 / 重启 / 销毁」整个应用集群，基本语法 `docker compose [OPTIONS] COMMAND`
+项目服务批量管理工具，实现一键「启动 / 停止 / 重启 / 销毁」整个应用集群，基本语法 `docker compose [OPTIONS] COMMAND`
 
 Options
 
 - `-f compose_file` --file，指定compose配置文件，默认为 docker-compose.yaml文件
+- `-p project_name` --project-name，指定项目名字，默认为docker-compose.yaml文件所处目录名
 
 !!! info
-    `SERVICE` 为配置文件中具体服务名，不指定时默认为所有服务
+    - `SERVICE` 为配置文件中具体服务名（[参见service_name](#__tabbed_3_4)），未指定时默认对象为所有服务
+    - 若在启动时指定了选项，那么在执行其他服务命令时也需要指定选项才可生效
 
 #### `docker compose up`
 
-创建（存在即复用，不覆盖）并启动Compose文件，基本语法 `docker compose up [OPTIONS] [SERVICE...]`
+创建（存在即复用，不覆盖）并启动服务，基本语法 `docker compose up [OPTIONS] [SERVICE...]`
 > 不覆盖的前提是镜像或相应配置未发生变换
 
 Options
 
 - `-d` --detach，后台运行容器
+- `--force-recreate` 强制删除服务容器后再重建服务容器
 
 #### `docker compose down`
 
-停止并删除Compose文件中容器，基本语法 `docker compose down [OPTIONS] [SERVICE...]`
+停止并删除服务，基本语法 `docker compose down [OPTIONS] [SERVICE...]`
+
+#### `docker compose stop/start/restart`
+
+停止/启动/重启服务，不做删除服务操作
 
 #### `docker compose ps`
 
@@ -527,6 +540,14 @@ Options
 Option
 
 - `-a` --all，显示当前项目所有的已有容器
+
+#### `docker compose volumes`
+
+显示服务中挂载的数据卷信息。基本语法为 `docker compose volumes [OPTIONS] [SERVICE...]`
+
+```bash
+docker compose volumes
+```
 
 ### 网络管理命令
 
