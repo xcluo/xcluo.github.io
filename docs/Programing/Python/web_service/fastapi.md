@@ -208,6 +208,8 @@ app = FastAPI(openapi_url=None)                  # 关闭 OpenAPI 后，docs/red
 
 ### APIRouter
 
+FastAPI和APIRouter均能进行include_router
+
 `APIRouter` 是应用的模块化组件：把一组相关路由（如某个业务模块）打包到独立文件，再通过 `app.include_router()` 挂载到主应用，使项目结构更清晰、便于维护。
 
 ```python
@@ -296,26 +298,23 @@ router = APIRouter(
 
 ### websocket请求
 
-WebSocket 提供全双工通信能力，允许服务器与客户端建立持久连接，实现实时双向数据传输，常用于即时通讯、实时推送、在线协作等场景。
+WebSocket 提供**全双工**通信能力，允许服务器与客户端建立持久连接，实现实时双向数据传输，常用于即时通讯、实时推送、在线协作等场景。
 
 ```python
-from fastapi import FastAPI, WebSocket
-
-app = FastAPI()
+from fastapi import WebSocket, WebSocketDisconnect
 
 @app.websocket("/ws")
 async def websocket_endpoint(websocket: WebSocket):
-    await websocket.accept()
+    await websocket.accept()                                # 接受连接请求
     try:
-        while True:
-            data = await websocket.receive_text()
-            await websocket.send_text(f"收到: {data}")
+        while True:                                         # 持续循环
+            data = await websocket.receive_text()           # 接收客户端发来的消息
+            await websocket.send_text(f"收到: {data}")      # 响应请求
     # 客户端主动断开
     except WebSocketDisconnect:
-        print("连接关闭")
-        await websocket.close()
+        logger.warning("客户端断开连接")
     except Exception as e:
-        print(f"发生错误: {e}")
+        logger.error(f"发生错误: {e}")
         await websocket.close(code=1011)
 ```
 
@@ -348,10 +347,10 @@ async def websocket_endpoint(websocket: WebSocket):
     
 === "发送消息"
     ```python
-    # 发送消息
+    # 实际上触发 wb.send({"type": "websocket.send", "text": data})
     await send(message: dict)
 
-    # 发送文本消息，`text: data`
+    # 实际上触发 wb.send({"type": "websocket.send", "text": data})
     await send_text(data: str)
     
     # 发送bytes消息，`bytes: data`
@@ -368,7 +367,7 @@ async def websocket_endpoint(websocket: WebSocket):
         code:int = 1000,
         reason:str = None
     )
-    # 实际上触发 wb.send({"type": "websocket.close"}) 以断开连接
+    # 实际上触发 wb.send({"type": "websocket.close", "code": code, "reason": reason or ""}) 以断开连接
     ```
 
 #### 事件回调
@@ -528,15 +527,6 @@ def lxc():
 
 
 ```python
-# FastAPI和APIRouter均能进行include_router # 
-app.include_router(
-    router,
-    prefix="",      # 为router设置的url前缀, 即 ip:port/suffix/path, 一般在各APIRouter中设置较为方便
-    tags=[],        # 路由标签注释
-)
-```
-
-```python
 class Result(           
     BaseModel,          # 继承 Pydantic 基类
     Generic[T]          # 声明为泛型类，T 是类型参数
@@ -587,11 +577,6 @@ async def get_custion_file():
 - `app.mount`: 为网页地址挂载html前端
 
 
-
-### APIRouter 业务划分
-
-- `from fastapi import APIRouter`
-
 ### 依赖注入
 
 - Dependence Injection (DI)
@@ -610,17 +595,3 @@ async def get_custion_file():
 
 - `FastAPI(dependencies=[Depends(global_di_func)])`
 - 注入函数的传入参数为`request: Request`
-
-```python
-class FastAPI:
-    def __init__(self,
-    lifespan: Optional[Lifespan[AppType]] = None,       # 管理应用生命周期，支持同步和异步两种写法（替代了on_startup/on_shutdown 钩子，具体通过yeild关键字分隔）
-    middleware: Optional[Sequence[Middleware]] = None,
-)
-
-- 同步lifespan直接定义函数,异步需要借助修饰器@asynccontextmanager
-```
-
-- 同步lifespan直接定义函数,异步需要借助修饰器@asynccontextmanager
-- fastapi BackgroundTasks
-- @app.websocket
