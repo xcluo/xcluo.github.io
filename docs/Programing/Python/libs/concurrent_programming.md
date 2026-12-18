@@ -25,6 +25,7 @@ threading.TIMEOUT_MAX
 ```
 
 #### `threading.Thread`
+
 ```python
 def __init__(
     self, 
@@ -51,6 +52,7 @@ def __init__(
 - `daemon`
 
 #### `threading.Lock`
+
 互斥锁被用来实现同时只有一个线程方寸共享资源，以避免无效赋值（如多个线程同时读取了赋值前的值）
 ```python
 from threading import Lock

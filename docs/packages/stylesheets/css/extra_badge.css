@@ -1,21 +1,53 @@
 
-.badge {  
-  display: inline-block;  
-  padding: 0.25em 0.4em;        /* 上下边界，左右边界 */
-  font-size: 75%;               /* 字体缩放比例 */
-  font-weight: 700;             /* 加粗字号 */
-  line-height: 1;               /* 行间距 */
-  text-align: center;  
-  white-space: nowrap;          /* 强制不换行 */
-  vertical-align: baseline;  
-  border-radius: 0.25rem;       /* 块为圆角矩形 */
-} 
+/* 徽章基础样式：同时兼容 mkdocs-badges 的行内显示 */
+.md-typeset .badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.4em 0 0;
+  padding: 0;
+  font-size: 75%;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 0.25rem;
+  overflow: hidden;
+}
 
-  
-/* .badge-info { background-color: #17a2b8; color: white; }  
-.badge-success { background-color: #28a745; color: white; }  
-.badge-warning { background-color: #ffc107; color: black; }  
-.badge-danger { background-color: #dc3545; color: white; } */
+/* 去掉徽章内部块过大的上下内边距，避免行内徽章撑高行距、偏离文字 */
+.md-typeset .badge .title,
+.md-typeset .badge .value {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15em 0.45em;
+  line-height: 1.2;
+}
+
+/* 常见颜色/语义徽章样式：分别作用于 .title 与 .value */
+.badge.badge-primary .title { background-color: #0069d9; color: #fff; }
+.badge.badge-primary .value { background-color: #0d6efd; color: #fff; }
+
+.badge.badge-secondary .title { background-color: #5a6268; color: #fff; }
+.badge.badge-secondary .value { background-color: #6c757d; color: #fff; }
+
+.badge.badge-info .title { background-color: #138496; color: #fff; }
+.badge.badge-info .value { background-color: #17a2b8; color: #fff; }
+
+.badge.badge-success .title { background-color: #218838; color: #fff; }
+.badge.badge-success .value { background-color: #28a745; color: #fff; }
+
+.badge.badge-warning .title { background-color: #e0a800; color: #212529; }
+.badge.badge-warning .value { background-color: #ffc107; color: #212529; }
+
+.badge.badge-danger .title { background-color: #c82333; color: #fff; }
+.badge.badge-danger .value { background-color: #dc3545; color: #fff; }
+
+.badge.badge-light .title { background-color: #e2e6ea; color: #212529; }
+.badge.badge-light .value { background-color: #f8f9fa; color: #212529; }
+
+.badge.badge-dark .title { background-color: #1d2124; color: #fff; }
+.badge.badge-dark .value { background-color: #343a40; color: #fff; }
 
 
 /* 版本徽章version-badge样式 */

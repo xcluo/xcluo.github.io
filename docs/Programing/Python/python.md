@@ -32,24 +32,25 @@ title: "Python"
 
 #### 功能类
 
-1. 并发调度相关  
-    - 并发操作：[`threading`](libs/concurrent_programming.md#threading), [`multiprocessing`](libs/concurrent_programming.md#multiprocessing),  [`concurrent.futures`](libs/concurrent_programming.md#concurrentfeatures)
-    - 异步操作：[`asyncio`](libs/async_operation.md#asyncio), [`aiofiles`](libs/async_operation.md#aiofiles), [`aiohttp`](libs/async_operation.md#aiohttp), [`async + await`]
+- 通用工具
+    - [`functools`](libs/functools.md)：提供一些高阶函数
+    - [`itertools`](libs/itertools.md)
+    - [`re`](libs/re.md)：正则表达式匹配
+- 并发与调度
+    - 并发操作：[`threading`](libs/concurrent_programming.md#threading)、[`multiprocessing`](libs/concurrent_programming.md#multiprocessing)、[`concurrent.futures`](libs/concurrent_programming.md#concurrentfeatures)
+    - 异步操作：[`asyncio`](libs/async_operation.md#asyncio)、[`aiofiles`](libs/async_operation.md#aiofiles)、[`aiohttp`](libs/async_operation.md#aiohttp)、`async + await`
     - [`schedule`](libs/schedule.md)：定时任务
-
-- [`functools`](libs/functools.md)：提供一些高阶函数
-- [`itertools`](libs/itertools.md)
-- 文件、系统相关
+- 文件与系统
     - [`os`](libs/os.md)：提供一些方便使用操作系统相关功能的函数
     - [`glob`](libs/os.md#glob)：文件匹配
-- 终端控制  
-    - [`sys`](libs/sys.md)：提供一些方便Python解释器
-    - 代码传参：[`sys.argv`](libs/argparser.md#sysargv)，[`argparse`](libs/argparser.md#argparse)，[`tf.flags`](libs/argparser.md#tfflags)
+    - [`subprocess`](libs/subprocess.md)：在 Python 程序中执行外部命令、调用其他程序
+- 终端与交互
+    - [`sys`](libs/sys.md)：Python 解释器相关功能
+    - 代码传参：[`sys.argv`](libs/argparser.md#sysargv)、[`argparse`](libs/argparser.md#argparse)、[`tf.flags`](libs/argparser.md#tfflags)
     - 进度条显示：[`tqdm`](libs/tqdm.md)
-    - [`colorama`](libs/colorama.md)控制终端输出
-    - [`subprocess`](libs/subprocess.md)：在Python程序中执行外部命令、调用其他程序
-- [`pytest`](libs/pytest.md)：测试框架
-- 打包相关
+    - [`colorama`](libs/colorama.md)：控制终端输出
+- 测试与打包
+    - [`pytest`](libs/pytest.md)：测试框架
     - [`pyinstaller`](libs/pyinstaller.md)：将 Python 脚本打包成独立可执行文件
 
 #### 统计、绘图

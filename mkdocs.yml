@@ -42,6 +42,10 @@ nav:
     - 微积分: Math/Calculus/index.md
     
   
+  - 计算机相关:
+    - 操作系统: Computer/OperatingSystem/operate_system.md
+    - 计算机网络: Computer/ComputerNetwork/computer_network.md
+
   - 编程相关:
     - 专业名词: Programing/annotation.md
     - Java: Programing/Java/java.md

@@ -76,41 +76,162 @@ def hello():
 这是一个普通徽章：|"License":MIT|
 这是一个GitHub安装徽章：|@github:six-two/mkdocs-badges|
 
-# 简单徽章
+# 徽章
 
-|示例徽章|works|
-|Python版本|3.10|
+通用语法：`[type]|title|value|属性1|属性2|...|`
 
-# 链接Link徽章
+- type：`L`、`R`、`I`、`C`、`T`、`S`
+- title：左侧灰色块文字
+- value：右侧彩色块文字；`L` 类型的值直接作为链接，`S` 类型的值需留空
+- 属性：可选，仅普通徽章和 `S` 徽章支持，`L/R/I/C/T` 不允许附加属性
 
-L|GitHub|https://github.com/six-two/mkdocs-badges|
-L|文档|https://mkdocs-badges.six-two.dev/|
+属性列表：
 
-# 复制Copy徽章
+- `class:xxx`（简写 `.xxx`）：添加 CSS 类
+- `link:https://...`（简写 `l:`）：点击跳转链接
 
-C|密码|monkey123|
-C|安装命令|pip install mkdocs-badges|
-C|查看IP|ip a s eth0|
+    > `link:` 与 `reflink:` 互斥，不能同时使用
 
-# 安装Install徽章
+- `copy:复制文本`（简写 `c:`）：点击复制指定文本
+- `reflink:引用标签`（简写 `r:`）：使用 Markdown 引用式链接
 
-I|github|six-two/mkdocs-badges|
-I|pypi|mkdocs|
-I|npm|lodash|
+## 常用徽章
 
-# 标签Tag徽章
+=== "无类型徽章"
 
-T|编程语言|Python|
-T|难度|中级|
+    |示例徽章|works|
+    |Python版本|3.10|
 
+    ```
+    |示例徽章|works|
+    |Python版本|3.10|
+    ```
 
-|x|9.7.0|class:version-badge|link:https://www.baidu.com|
+=== "Link徽章"
 
-- `copy:` 赋予标签复制属性
-- `link:` 赋予标签链接跳转属性，url需要加上http(s)://
-- `class:` 赋予标签样式属性
+    L|GitHub|https://github.com/six-two/mkdocs-badges|
+    L|文档|https://mkdocs-badges.six-two.dev/|
 
+    ```
+    L|GitHub|https://github.com/six-two/mkdocs-badges|
+    L|文档|https://mkdocs-badges.six-two.dev/|
+    ```
+
+=== "Copy徽章"
+
+    C|密码|monkey123|
+    C|安装命令|pip install mkdocs-badges|
+    C|查看IP|ip a s eth0|
+
+    ```
+    C|密码|monkey123|
+    C|安装命令|pip install mkdocs-badges|
+    C|查看IP|ip a s eth0|
+    ```
+
+=== "Install徽章"
+
+    I|github|six-two/mkdocs-badges|
+    I|pypi|mkdocs|
+    I|npm|lodash|
+
+    ```
+    I|github|six-two/mkdocs-badges|
+    I|pypi|mkdocs|
+    I|npm|lodash|
+    ```
+
+=== "Tag徽章"
+
+    T|编程语言|Python|
+    T|难度|中级|
+
+    ```
+    T|编程语言|Python|
+    T|难度|中级|
+    ```
+
+=== "Reflink徽章"
+
+    R|GitHub|mkdocs-badges|
+
+    ```
+    R|GitHub|mkdocs-badges|
+
+    [mkdocs-badges]: https://github.com/six-two/mkdocs-badges
+    ```
+
+    [mkdocs-badges]: https://github.com/six-two/mkdocs-badges
+
+=== "Single徽章"
+
+    S|仅显示内容||
+    S|可点击内容||link:https://www.baidu.com|
+
+    ```
+    S|仅显示内容||
+    S|可点击内容||link:https://www.baidu.com|
+    ```
+
+## 常用类别
+
+> `class:` 添加的是自定义 CSS 类，插件本身不提供内置颜色/语义类，样式需要在 CSS 中定义。
+
+### 插件自动生成的类
+
+| 类名 | 对应类型 |
+|------|----------|
+| `badge` | 所有徽章外层都有 |
+| `badge-normal` | 无类型徽章 |
+| `badge-link` | `L` 链接徽章 |
+| `badge-copy` | `C` 复制徽章（带 `copy:` 属性的也会有） |
+| `badge-tag` | `T` 标签徽章 |
+| `badge-install` | `I` 安装徽章 |
+| `badge-reflink` | `R` 引用链接徽章 |
+| `badge-single` | `S` 单值徽章 |
+
+### 当前项目已定义的类
+
+`docs/packages/stylesheets/css/extra_badge.css` 中实际生效的类（右侧为渲染效果）：
+
+- `version-badge`：版本徽章，`.title` 为蓝色背景并加 🏷️，`.value` 为绿色背景并加 ⚗️ [|版本|9.7.0|class:version-badge|]
+
+常用颜色/语义类：
+
+- `badge-primary`：主色 [|主要|示例|class:badge-primary|]
+- `badge-secondary`：次要色 [|次要|示例|class:badge-secondary|]
+- `badge-info`：信息（蓝/青） [|信息|示例|class:badge-info|]
+- `badge-success`：成功（绿） [|成功|示例|class:badge-success|]
+- `badge-warning`：警告（黄） [|警告|示例|class:badge-warning|]
+- `badge-danger`：危险（红） [|危险|示例|class:badge-danger|]
+- `badge-light`：浅色 [|浅色|示例|class:badge-light|]
+- `badge-dark`：深色 [|深色|示例|class:badge-dark|]
+
+### 常见命名约定
+
+- `badge-primary` / `badge-secondary`：主色 / 次要色
+- `badge-info`：信息（蓝/青）
+- `badge-success`：成功（绿）
+- `badge-warning`：警告（黄）
+- `badge-danger`：危险（红）
+- `badge-light` / `badge-dark`：浅色 / 深色
+- `version-badge`：项目已有的版本徽章样式
+
+### 使用限制
+
+- `class:xxx` 可简写为 `.xxx`
+- 单个类名中不能包含空格，多个类需写多个 `class:`：
+
+```markdown
+|x|9.7.0|class:version-badge|class:my-badge|
+```
+
+- CSS 选择器针对外层 `.badge` 或内部 `.title`、`.value`：
+
+```css
+.badge.my-badge .title { background-color: #eee; color: #333; }
+.badge.my-badge .value { background-color: #d1ecf1; color: #0c5460; }
+```
 
 - 相邻徽章间距
 - 徽章右对齐
-

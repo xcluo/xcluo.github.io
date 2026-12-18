@@ -151,7 +151,7 @@ app = FastAPI(openapi_url=None)                  # 关闭 OpenAPI 后，docs/red
 
 === "内置中间件"
 
-    FastAPI 内置了常用中间件，通过 `app.add_middleware` 传入即可，如 CORS、GZip。
+    FastAPI 内置了常用中间件，通过 `app.add_middleware` 传入即可，如 CORS。
 
     ```python
     from fastapi.middleware.cors import CORSMiddleware
@@ -163,7 +163,6 @@ app = FastAPI(openapi_url=None)                  # 关闭 OpenAPI 后，docs/red
         allow_methods=["*"],
         allow_headers=["*"],
     )
-    app.add_middleware(GZipMiddleware, minimum_size=1000)
     ```
 
 **执行顺序**
@@ -579,8 +578,7 @@ async def get_custion_file():
 
 ### 依赖注入
 
-- Dependence Injection (DI)
-- 依赖注入`from fastapi import Depends` 在参数传递至目标函数前，先进行前置注入函数的处理
+Dependence Injection（DI）依赖注入`from fastapi import Depends` 在参数传递至目标函数前，先进行前置注入函数的处理
 
 #### 路径级
 
