@@ -683,6 +683,8 @@
       
         
       
+        
+      
     
     
     
@@ -743,6 +745,36 @@
     
   
     2024-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/archive/2026-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12
   
 
     
@@ -4911,7 +4943,7 @@
 
   <h1>Git</h1>
 
-<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-06"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-07-06T07:47:28+00:00">2026-07-06</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-01"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-01T02:39:45+00:00">2026-12-01</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-06"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-07-06T07:47:28+00:00">2026-07-06</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-25"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-25T09:32:12+00:00">2026-12-25</time></span></div></div></div>
 <h3 id="_1">基本概念<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
 <div class="one-image-container">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="image/repository_related.jpg" data-desc-position="bottom"><img src="image/repository_related.jpg" style="width: 80%;"></a>
@@ -5275,9 +5307,9 @@ git<span class="w"> </span>checkout<span class="w"> </span>-<span class="w">    
 <li><code>--orphan</code> 在新工作区创建无父提交的孤儿分支</li>
 <li><code>-f</code> --force，目标路径已存在时强制覆盖</li>
 </ul>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../hotfix<span class="w">                 </span><span class="c1"># 在上级目录 hotfix 文件夹检出当前分支的提交</span>
-git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../feature<span class="w"> </span>feature<span class="w">        </span><span class="c1"># 检出已存在的 feature 分支</span>
-git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>-b<span class="w"> </span>new-feature<span class="w"> </span>../tmp<span class="w">     </span><span class="c1"># 创建并检出 new-feature 分支</span>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../repo-path<span class="w"> </span>feature<span class="w">      </span><span class="c1"># 检出已存在的 feature 分支</span>
+git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../hotfix<span class="w">                 </span><span class="c1"># 不指定时，等价于 -b DIR.basename DIR HEAD</span>
+git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>-b<span class="w"> </span>new-feature<span class="w"> </span>../tmp<span class="w">     </span><span class="c1"># 基于HEAD创建新的 new-feature 分支</span>
 git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>../tmp<span class="w"> </span>&lt;commit-hash&gt;<span class="w">      </span><span class="c1"># 检出指定提交</span>
 git<span class="w"> </span>worktree<span class="w"> </span>add<span class="w"> </span>--detach<span class="w"> </span>../tmp<span class="w">           </span><span class="c1"># 以 detached HEAD 检出</span>
 </code></pre></div>

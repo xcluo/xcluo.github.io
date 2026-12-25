@@ -683,6 +683,8 @@
       
         
       
+        
+      
     
     
     
@@ -743,6 +745,36 @@
     
   
     2024-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/archive/2026-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12
   
 
     
@@ -5299,7 +5331,7 @@
 
   <h1>Docker</h1>
 
-<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-05-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-05-22T01:09:19+00:00">2026-05-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-08"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-08T10:04:05+00:00">2026-12-08</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-05-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-05-22T01:09:19+00:00">2026-05-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-25"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-25T09:32:12+00:00">2026-12-25</time></span></div></div></div>
 <h4 id="docker">安装docker<a class="headerlink" href="#docker" title="Permanent link">¶</a></h4>
 <ul>
 <li>更新wsl系统：<code>wsl --update --web-download</code> </li>
@@ -5654,7 +5686,6 @@ docker<span class="w"> </span>tag<span class="w"> </span>image_1:v1.0.0<span cla
 <p>启动容器（若无容器先执行create），基本语法 <code>docker run [OPTIONS] IMAGE [COMMAND] [ARG...]</code></p>
 <p>Options  </p>
 <ul>
-<li><code>-d</code> 后台运行</li>
 <li><code>-it</code> 交互模式（带终端）</li>
 <li><code>-d</code>, --detach 后台运行</li>
 <li><code>--rm</code> 退出运行后自动删除容器及其关联的匿名卷（命名卷不删除）</li>
@@ -5889,12 +5920,28 @@ docker<span class="w"> </span>network<span class="w"> </span>connect<span class=
 <h4 id="prune"><code>prune</code><a class="headerlink" href="#prune" title="Permanent link">¶</a></h4>
 <h3 id="_7">仓库管理命令<a class="headerlink" href="#_7" title="Permanent link">¶</a></h3>
 <ul>
-<li><code>docker inspect CONTAINER | jq -c .[0] | jq -c .Mounts</code> 获取指定容器卷信息<blockquote>
+<li><code>docker insepce IMAGE</code></li>
+<li>
+<p><code>docker inspect CONTAINER | jq -c .[0] | jq -c .Mounts</code> 获取指定容器卷信息</p>
+<blockquote>
 <p>修改挂载卷信息：<code>备份数据 -&gt; 删除旧容器 -&gt; 用新挂载方式启动</code>
 <code>docker cp CONTAINER:/path/to/volume/. /path/to/dump</code></p>
 </blockquote>
 </li>
+<li>
+<p><code>http://host.docker.internal</code> docker容器访问宿主机，如访问宿主机上部署的9080服务，则为<code>http://host.docker.internal:9080</code></p>
+</li>
+<li>port端口映射时 <code>9000:9000</code>等价于<code>0.0.0.0:9000:9000</code>，要想仅本机访问，需配置<code>127.0.0.1:9000:9000</code></li>
 </ul>
+<p>修改镜像路径：</p>
+<ol>
+<li>关闭docker服务 <code>systemctl stop docker</code></li>
+<li>查看镜像存放路径 <code>docker info | grep "Docker Root Dir"</code>，默认为 <code>/var/lib/docker</code></li>
+<li>移动镜像路径 <code>mv /var/lib/docker/* &lt;target_dir&gt;</code></li>
+<li>修改配置文件 <code>vim /etc/docker/daemon.json</code> （没有路径就创建路径和文件） <code>{"data-root": "&lt;target_dir&gt;"}</code>，一定是包含docker内文件的路径</li>
+<li>重新加载配置文件 <code>systemctl daemon-reload</code></li>
+<li>重启docker服务 <code>systemctl restart docker</code></li>
+</ol>
 
 
 

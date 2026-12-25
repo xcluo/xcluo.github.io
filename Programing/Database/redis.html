@@ -677,6 +677,8 @@
       
         
       
+        
+      
     
     
     
@@ -737,6 +739,36 @@
     
   
     2024-01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+    
+  
+  
+    <li class="md-nav__item">
+      <a href="../../blog/archive/2026-12.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12
   
 
     
@@ -4264,7 +4296,7 @@
 
   <h1>Redis</h1>
 
-<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-05-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-05-22T01:09:19+00:00">2026-05-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-07"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-07-07T10:00:58+00:00">2026-07-07</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-05-22"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-05-22T01:09:19+00:00">2026-05-22</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-25"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-25T09:32:12+00:00">2026-12-25</time></span></div></div></div>
 <p>Redis（Remote Dictionary Server ），即远程字典服务</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">redis</span>                    <span class="c1"># 同步操作</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">redis.asyncio</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">redis</span>   <span class="c1"># 异步操作</span>
@@ -4433,7 +4465,7 @@
 </div>
 </div>
 <h4 id="_3">流式数据操作<a class="headerlink" href="#_3" title="Permanent link">¶</a></h4>
-<p></p><div class="highlight"><pre><span></span><code># 全称 Stream Range，按照消息 ID 的有序范围，从 Redis Stream 中获取对应的消息子集，且返回的消息始终按消息 ID 从小到大（时间递增）排序。
+<div class="highlight"><pre><span></span><code># 全称 Stream Range，按照消息 ID 的有序范围，从 Redis Stream 中获取对应的消息子集，且返回的消息始终按消息 ID 从小到大（时间递增）排序。
 client.xrange(
     name: KeyT,
     min: StreamIdT = "-",
@@ -4476,7 +4508,7 @@ client.decr(
     name: KeyT, 
     amount: int = 1
 )
-</code></pre></div><p></p>
+</code></pre></div>
 <h4 id="_4">广播操作<a class="headerlink" href="#_4" title="Permanent link">¶</a></h4>
 <div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">发布者</label><label for="__tabbed_4_2">订阅者</label></div>
 <div class="tabbed-content">
@@ -4539,6 +4571,12 @@ client.decr(
 <li><code>-p port</code> 端口号，默认6379</li>
 <li><code>-a password</code> 登录密码</li>
 <li><code>-n db_num</code> 数据库号码</li>
+</ul>
+<blockquote>
+<p>也可以直接进入容器，然后 <code>redis-cli</code> ，再通过 <code>auth &lt;password&gt;</code> 即可</p>
+</blockquote>
+<ul>
+<li><code>info keyspace</code></li>
 </ul>
 <h4 id="crud_1">CRUD命令<a class="headerlink" href="#crud_1" title="Permanent link">¶</a></h4>
 <div class="tabbed-set tabbed-alternate" data-tabs="5:4"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><input id="__tabbed_5_3" name="__tabbed_5" type="radio"><input id="__tabbed_5_4" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Create</label><label for="__tabbed_5_2">Read</label><label for="__tabbed_5_3">Update</label><label for="__tabbed_5_4">Delete</label></div>
