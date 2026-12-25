@@ -358,7 +358,6 @@ Options
 
 Options  
 
-- `-d` 后台运行
 - `-it` 交互模式（带终端）
 - `-d`, --detach 后台运行
 - `--rm` 退出运行后自动删除容器及其关联的匿名卷（命名卷不删除）
@@ -610,6 +609,19 @@ docker network connect my-network containerB
 
 ### 仓库管理命令
 
+- `docker insepce IMAGE`
 - `docker inspect CONTAINER | jq -c .[0] | jq -c .Mounts` 获取指定容器卷信息
 > 修改挂载卷信息：`备份数据 -> 删除旧容器 -> 用新挂载方式启动`
 > `docker cp CONTAINER:/path/to/volume/. /path/to/dump`
+
+- `http://host.docker.internal` docker容器访问宿主机，如访问宿主机上部署的9080服务，则为`http://host.docker.internal:9080`
+- port端口映射时 `9000:9000`等价于`0.0.0.0:9000:9000`，要想仅本机访问，需配置`127.0.0.1:9000:9000`
+  
+修改镜像路径：
+
+1. 关闭docker服务 `systemctl stop docker`
+2. 查看镜像存放路径 `docker info | grep "Docker Root Dir"`，默认为 `/var/lib/docker`
+3. 移动镜像路径 `mv /var/lib/docker/* <target_dir>`
+4. 修改配置文件 `vim /etc/docker/daemon.json` （没有路径就创建路径和文件） `{"data-root": "<target_dir>"}`，一定是包含docker内文件的路径
+5. 重新加载配置文件 `systemctl daemon-reload`
+6. 重启docker服务 `systemctl restart docker`

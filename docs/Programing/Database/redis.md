@@ -16,8 +16,8 @@ docker run --name ai_grader-redis \
   redis-server --requirepass "" --appendonly yes
 ```
 
-
 #### 客户端操作
+
 === "ping"
     检测 Redis 客户端与服务端连接状态
     ```python
@@ -84,7 +84,6 @@ docker run --name ai_grader-redis \
         *names: KeyT
     )
     ```
-
 
 #### 列表数据操作
 
@@ -170,7 +169,9 @@ docker run --name ai_grader-redis \
         index: int
     )
     ```
+
 #### 流式数据操作
+
 ```
 # 全称 Stream Range，按照消息 ID 的有序范围，从 Redis Stream 中获取对应的消息子集，且返回的消息始终按消息 ID 从小到大（时间递增）排序。
 client.xrange(
@@ -205,6 +206,7 @@ client.xtrim(
     limit: Union[int, None] = None,
 )
 ```
+
 ```
 # name对应值增加amount，若键不存在，值则为amount
 client.incr(
@@ -280,33 +282,43 @@ Options:
 - `-a password` 登录密码
 - `-n db_num` 数据库号码
 
+> 也可以直接进入容器，然后 `redis-cli` ，再通过 `auth <password>` 即可
+
+- `info keyspace`
+
 #### CRUD命令
 
 === "Create"
+
 	```bash
 	SET key value [EX time_ex] [NX time_nx] [XX time_xx]
 	MSET key1 value1 key2 value2 ...
 	SETEX key time_ex value
 	```
-	
+
 === "Read"
+
 	```bash
 	GET key
 	MGET key1 key2 ...
 	```
 
 === "Update"
+
 	```bash
 	INCR key
 	DECR key
 	INCRBY key step
 	```
+
 === "Delete"
+
 	```bash
 	DEL key
 	```
 
 #### 列表命令
+
 - LPUSH list_key value1 value2 ...
 - RPUSH list_key value1 value2 ...
 - LPOP list_key

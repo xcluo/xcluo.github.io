@@ -380,9 +380,9 @@ git checkout -                          # 切换至上一分支
     - `-f` --force，目标路径已存在时强制覆盖
 
     ```bash
-    git worktree add ../hotfix                 # 在上级目录 hotfix 文件夹检出当前分支的提交
-    git worktree add ../feature feature        # 检出已存在的 feature 分支
-    git worktree add -b new-feature ../tmp     # 创建并检出 new-feature 分支
+    git worktree add ../repo-path feature      # 检出已存在的 feature 分支
+    git worktree add ../hotfix                 # 不指定时，等价于 -b DIR.basename DIR HEAD
+    git worktree add -b new-feature ../tmp     # 基于HEAD创建新的 new-feature 分支
     git worktree add ../tmp <commit-hash>      # 检出指定提交
     git worktree add --detach ../tmp           # 以 detached HEAD 检出
     ```

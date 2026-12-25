@@ -50,6 +50,11 @@ SHOW DATABASES;
 
 -- 选择数据库，之后的所有操作都在该数据库下进行
 USE database_name;
+
+-- 创建数据库
+CREATE DATABASE database_name;
+-- 删除
+DROP DATABASE database_name;
 ```
 
 #### 数据表操作
@@ -137,3 +142,7 @@ docker exec -i CONTAINER mysql -uroot -p{password} < backup.sql
 - `-i`：保持标准输入打开，配合 `<` 将宿主机文件灌入容器
 - `mysql -u{user_name} -p{password}`：导入数据库，账号名、密码与 `-u`、`-p` 之间均无空格
 - `< backup.sql`：将宿主机文件作为输入信息
+
+-- `--no-data`
+
+mysql < backup.sql如果出现失败，可能是存在历史数据表，且未执行到drop就被引用，最终导致错误，应删除数据库后，再重建数据库，最后重新导入
