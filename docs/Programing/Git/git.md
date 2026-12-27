@@ -348,6 +348,69 @@ git branch -u origin/<new_remote_branch_name>
                                 # 将当前本地分支关联到新的目标远程分支
 ```
 
+#### `​git tag`
+
+标签是给某个提交打上的固定标记，常用于版本发布，语法为 `​git tag [OPTIONS] <tagname> [<commit>]`
+
+标签类型
+
+- 轻量标签（lightweight）：直接指向某个提交，仅保存 commit 哈希
+- 附注标签（annotated）：带说明、创建者、日期信息，可签名，推荐用于正式版本发布
+
+Option
+
+- `​-l PATTERN`：​--list 列出标签，可按通配符筛选
+- `​-a`： ​--annotate 创建附注标签，需配合 `​-m` 或 `​-F`
+- `​-m TAG_MESSAGE`：设置标签说明
+- `​-F TAG_FILE`：从文件读取标签说明
+- `​-d`：​--delete` 删除本地标签
+- `​-f`：​--force 强制覆盖同名标签
+- `​-s`：​--sign 使用 GPG 签名标签
+- `​-v`：​--verify` 验证标签签名
+- `​--sort=<key>`：按指定字段排序，如 `​-version:refname`
+- `​--contains <commit>`：列出包含指定提交的标签
+
+常用命令
+
+```​bash
+git tag                          # 查看本地所有标签
+git tag -l "v1.*"                # 按通配符筛选标签
+git tag --sort=-version:refname  # 按版本号降序排序
+git tag v1.0.0                   # 给当前提交创建轻量标签
+git tag v1.0.0 <commit>          # 给指定提交创建轻量标签
+git tag -a v1.0.0 -m "release"   # 在当前提交创建附注标签
+git tag -a v1.0.0 <commit> -m "release"  # 给指定提交创建附注标签
+git show v1.0.0                  # 查看标签及指向的提交信息
+git tag -d v1.0.0                # 删除本地标签
+git push origin v1.0.0           # 推送指定标签到远程
+git push origin --tags           # 推送所有本地标签到远程
+git push origin --delete v1.0.0  # 删除远程标签
+git fetch origin --tags          # 拉取远程标签
+git checkout v1.0.0              # 检出标签（处于 detached HEAD 状态）
+git checkout -b hotfix v1.0.0    # 基于标签创建并切换到新分支
+```
+
+> 注意：`​git push` 默认不会推送标签，需显式使用 `​git push origin <tag>` 或 `​git push origin --tags`；删除标签同样需要分别删除本地和远程标签。
+
+删除标签示例
+
+```bash
+# 删除本地标签
+git tag -d v1.0.0
+
+# 删除多个本地标签
+git tag -d v1.0.0 v1.0.1
+
+# 删除远程标签
+git push origin --delete v1.0.0
+# 等价写法
+git push origin :refs/tags/v1.0.0
+
+# 完整删除（本地 + 远程）
+git tag -d v1.0.0 && git push origin --delete v1.0.0
+```
+
+
 #### `git checkout`
 
 ```bash

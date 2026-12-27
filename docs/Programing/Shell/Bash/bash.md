@@ -7,6 +7,7 @@
 - 文件查询：[`find`](file_related/find.md)
 - 命令类型查询：[`type`](file_related/type.md)
 - 磁盘空间/占用：[`df/du`](file_related/df_du.md)
+- 磁盘/分区/格式化/块设备：[`lsblk/fdisk/mkfs/blkid`](file_related/disk_related.md)
 
 #### 文件权限操作
 
