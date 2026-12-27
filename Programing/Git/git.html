@@ -2754,6 +2754,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#git-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ​git tag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#git-checkout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4813,6 +4824,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#git-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ​git tag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#git-checkout" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4943,7 +4965,7 @@
 
   <h1>Git</h1>
 
-<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-06"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-07-06T07:47:28+00:00">2026-07-06</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-25"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-25T09:32:12+00:00">2026-12-25</time></span></div></div></div>
+<div class="document-dates-plugin-wrapper document-dates-top"><div class="document-dates-plugin" locale="zh"><div class="dd-left"><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-07-06"><span class="material-icons" data-icon="doc_created"></span><time datetime="2026-07-06T07:47:28+00:00">2026-07-06</time></span><span class="dd-item" data-tippy-content="" data-tippy-raw="2026-12-27"><span class="material-icons" data-icon="doc_updated"></span><time datetime="2026-12-27T10:12:32+00:00">2026-12-27</time></span></div></div></div>
 <h3 id="_1">基本概念<a class="headerlink" href="#_1" title="Permanent link">¶</a></h3>
 <div class="one-image-container">
     <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="image/repository_related.jpg" data-desc-position="bottom"><img src="image/repository_related.jpg" style="width: 80%;"></a>
@@ -5279,6 +5301,62 @@ git<span class="w"> </span>branch<span class="w"> </span>--set-upstream-to<span 
 git<span class="w"> </span>branch<span class="w"> </span>-u<span class="w"> </span>origin/&lt;new_remote_branch_name&gt;
 <span class="w">                                </span><span class="c1"># 将当前本地分支关联到新的目标远程分支</span>
 </code></pre></div>
+<h4 id="git-tag"><code>​git tag</code><a class="headerlink" href="#git-tag" title="Permanent link">¶</a></h4>
+<p>标签是给某个提交打上的固定标记，常用于版本发布，语法为 <code>​git tag [OPTIONS] &lt;tagname&gt; [&lt;commit&gt;]</code></p>
+<p>标签类型</p>
+<ul>
+<li>轻量标签（lightweight）：直接指向某个提交，仅保存 commit 哈希</li>
+<li>附注标签（annotated）：带说明、创建者、日期信息，可签名，推荐用于正式版本发布</li>
+</ul>
+<p>Option</p>
+<ul>
+<li><code>​-l PATTERN</code>：​--list 列出标签，可按通配符筛选</li>
+<li><code>​-a</code>： ​--annotate 创建附注标签，需配合 <code>​-m</code> 或 <code>​-F</code></li>
+<li><code>​-m TAG_MESSAGE</code>：设置标签说明</li>
+<li><code>​-F TAG_FILE</code>：从文件读取标签说明</li>
+<li><code>​-d</code>：​--delete` 删除本地标签</li>
+<li><code>​-f</code>：​--force 强制覆盖同名标签</li>
+<li><code>​-s</code>：​--sign 使用 GPG 签名标签</li>
+<li><code>​-v</code>：​--verify` 验证标签签名</li>
+<li><code>​--sort=&lt;key&gt;</code>：按指定字段排序，如 <code>​-version:refname</code></li>
+<li><code>​--contains &lt;commit&gt;</code>：列出包含指定提交的标签</li>
+</ul>
+<p>常用命令</p>
+<p>```​bash
+git tag                          # 查看本地所有标签
+git tag -l "v1.*"                # 按通配符筛选标签
+git tag --sort=-version:refname  # 按版本号降序排序
+git tag v1.0.0                   # 给当前提交创建轻量标签
+git tag v1.0.0 <commit>          # 给指定提交创建轻量标签
+git tag -a v1.0.0 -m "release"   # 在当前提交创建附注标签
+git tag -a v1.0.0 <commit> -m "release"  # 给指定提交创建附注标签
+git show v1.0.0                  # 查看标签及指向的提交信息
+git tag -d v1.0.0                # 删除本地标签
+git push origin v1.0.0           # 推送指定标签到远程
+git push origin --tags           # 推送所有本地标签到远程
+git push origin --delete v1.0.0  # 删除远程标签
+git fetch origin --tags          # 拉取远程标签
+git checkout v1.0.0              # 检出标签（处于 detached HEAD 状态）
+git checkout -b hotfix v1.0.0    # 基于标签创建并切换到新分支
+</commit></commit></p><div class="highlight"><pre><span></span><code>&gt; 注意：`​git push` 默认不会推送标签，需显式使用 `​git push origin &lt;tag&gt;` 或 `​git push origin --tags`；删除标签同样需要分别删除本地和远程标签。
+
+删除标签示例
+
+```bash
+# 删除本地标签
+git tag -d v1.0.0
+
+# 删除多个本地标签
+git tag -d v1.0.0 v1.0.1
+
+# 删除远程标签
+git push origin --delete v1.0.0
+# 等价写法
+git push origin :refs/tags/v1.0.0
+
+# 完整删除（本地 + 远程）
+git tag -d v1.0.0 &amp;&amp; git push origin --delete v1.0.0
+</code></pre></div><p></p>
 <h4 id="git-checkout"><code>git checkout</code><a class="headerlink" href="#git-checkout" title="Permanent link">¶</a></h4>
 <div class="highlight"><pre><span></span><code><span class="c1"># 以parent_branch_name为父分支生创建新的本地分支new_branch_name</span>
 <span class="c1"># origin/remote_branch_name，使用远程分支作为父分支</span>
